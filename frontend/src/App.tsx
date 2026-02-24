@@ -1,6 +1,23 @@
+import { Form } from "./components/Form"
 import "./App.css"
+import { useEffect, useState } from "react"
+import { type IUser } from "./types"
+import { User } from "./components/User"
 
 export default function App() {
+    const [users, setUsers] = useState<IUser[]>([
+        {id: 123,
+        name: "Jone",
+        email: "Jone@jone",
+        createdAt: "12.23.23"
+        }
+    ])
+
+
+    useEffect(() => {
+        
+    },[])
+
     return (
         <div className="app">
             <header className="header">
@@ -10,29 +27,7 @@ export default function App() {
             <main className="main">
                 <section className="form-section">
                     <h2>Add New User</h2>
-                    <form className="user-form">
-                        <div className="form-group">
-                            <label htmlFor="name">Name:</label>
-                            <input
-                                type="text"
-                                id="name"
-                                placeholder="John Doe"
-                            />
-                        </div>
-
-                        <div className="form-group">
-                            <label htmlFor="email">Email:</label>
-                            <input
-                                type="email"
-                                id="email"
-                                placeholder="john@example.com"
-                            />
-                        </div>
-
-                        <button type="submit" className="btn btn-primary">
-                            Create User
-                        </button>
-                    </form>
+                    <Form />
                 </section>
 
                 <section className="users-section">
@@ -41,7 +36,9 @@ export default function App() {
                         <button className="btn btn-secondary">Refresh</button>
                     </div>
 
-                    <div className="users-list"></div>
+                    <div className="users-list">
+                        {users.map((el) => <User {...el}/>)}
+                    </div>
                 </section>
             </main>
         </div>
